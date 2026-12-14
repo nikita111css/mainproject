@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="atom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Никита Козлов — frontend-разработчик · портфолио</title>
+  <meta name="description" content="Портфолио Никиты Козлова: 3 месяца в веб-разработке, команда из 4 человек, 1 законченный проект. Живое демо, стек и путь.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded/index.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%230b0a63'/%3E%3Ctext x='22' y='29' font-family='Verdana,sans-serif' font-size='17' font-weight='bold' fill='%2322e0ff' text-anchor='middle'%3E%D0%9D%D0%9A%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="bg">
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-aurora"></div>
+  <div class="bg-scrim"></div>
+  <canvas id="fxCanvas"></canvas>
+  <div class="bg-grain" id="grainLayer"></div>
+</div>
+
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="nav" id="siteNav">
+  <div class="wrap">
+    <nav class="nav-links" aria-label="Разделы портфолио">
+      <a href="#about" data-nav="about">Обо мне</a>
+      <a href="#skills" data-nav="skills">Навыки</a>
+      <a href="#project" data-nav="project">Проект</a>
+      <a href="#team" data-nav="team">Команда</a>
+      <a href="#path" data-nav="path">Путь</a>
+    </nav>
+    <div class="nav-right">
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <a href="#about">Обо мне</a>
+  <a href="#skills">Навыки</a>
+  <a href="#project">Проект</a>
+  <a href="#team">Команда</a>
+  <a href="#path">Путь</a>
+</div>
+
+<main>
+  <section id="hero">
+    <div class="wrap hero-inner">
+      <div class="float-card fc-1" data-par="0.16">
+        <div class="fc-ico" style="color:var(--amber)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div><small>Опыт</small><b>3 месяца</b></div>
+      </div>
+      <div class="float-card fc-2" data-par="-0.2">
+        <div class="fc-ico" style="color:var(--acid)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.6a3 3 0 0 1 0 5.8M18.5 20a6.4 6.4 0 0 0-2.2-4.6"/></svg>
+        </div>
+        <div><small>Команда</small><b>4 человека</b></div>
+      </div>
+      <div class="float-card fc-3" data-par="0.1">
+        <div class="fc-ico" style="color:var(--accent)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div><small>Доведено до релиза</small><b>1 проект</b></div>
+      </div>
+
+      <span class="chip reveal"><i class="pulse"></i>Козлов Никита · frontend-разработчик · открыт к стажировке</span>
+      <p class="hero-sub reveal">Я делаю интерфейсы на HTML, CSS и JavaScript, работаю в команде из четырёх человек и уже довёл первый проект до релиза. Здесь нет обещаний «сделаю всё» — только то, что можно посмотреть и потрогать прямо на странице.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary" href="#project">Смотреть проект</a>
+      </div>
+      <div class="hero-meta reveal">
+        <span class="tag acid">Джуниор, который доделывает</span>
+        <span class="tag">HTML · CSS · JavaScript</span>
+        <span class="tag">Git · Figma · DevTools</span>
+        <span class="tag">Учу React</span>
+      </div>
+
+      <div class="site-overview reveal">
+        <a href="#about" class="overview-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg>
+          <span>Обо мне — кто я и чем занимаюсь</span>
+        </a>
+        <a href="#skills" class="overview-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/></svg>
+          <span>Навыки — что умею и что учу</span>
+        </a>
+        <a href="#project" class="overview-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span>Проект — живое демо «Ритма»</span>
+        </a>
+        <a href="#team" class="overview-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 21c0-3 3-5 6-5s6 2 6 5"/><path d="M14 21c0-2 2-4 4-4s4 2 4 4"/></svg>
+          <span>Команда — кто делал проект</span>
+        </a>
+        <a href="#path" class="overview-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+          <span>Путь — как я шёл к релизу</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" style="padding-top:0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal" style="--sc:var(--amber)"><b class="count" data-to="3">0</b><span>месяца в веб-разработке</span><i>с первого тега &lt;div&gt; до релиза</i></div>
+        <div class="stat reveal" style="--sc:var(--acid)"><b class="count" data-to="4">0</b><span>человека в команде</span><i>фронтенд, дизайн, бэкенд, QA</i></div>
+        <div class="stat reveal" style="--sc:var(--accent)"><b class="count" data-to="1">0</b><span>законченный проект</span><i>не макет, а работающий продукт</i></div>
+        <div class="stat reveal" style="--sc:var(--magenta)"><b class="count" data-to="6">0</b><span>недель от идеи до релиза</span><i>ежедневные созвоны и git-ветки</i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">01 — Обо мне</span>
+        <h2 class="h2">Начал три месяца назад. Не остановился.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-sticky reveal">
+          <div class="portrait card">
+            <div class="portrait-art">
+              <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+              <div class="monogram">НК</div>
+            </div>
+            <h3>Козлов Никита</h3>
+            <div class="role">Frontend-разработчик · junior</div>
+            <div class="status"><i class="pulse"></i>Открыт к стажировке и junior-позиции</div>
+            <div class="facts">
+              <div class="fact">Опыт в разработке <b>3 месяца</b></div>
+              <div class="fact">Команда <b>4 человека</b></div>
+              <div class="fact">Законченных проектов <b>1</b></div>
+              <div class="fact">Основной стек <b>HTML · CSS · JS</b></div>
+              <div class="fact">Формат <b>удалённо / гибрид</b></div>
+              <div class="fact">Ответ в течение <b>дня</b></div>
+            </div>
+          </div>
+          <button class="btn btn-sand" id="cvBtn">Скачать резюме</button>
+        </div>
+        <div class="about-text">
+          <p class="reveal">Три месяца назад я открыл редактор и сверстал первую страницу. Она была кривой: отступы на глаз, цвета «примерно синие», адаптив ломался на телефоне. Я не бросил — переписал её четыре раза, пока не стало честно хорошо.</p>
+          <p class="reveal">Дальше был <strong>JavaScript</strong>: события, DOM, fetch, состояние в localStorage. Потом мы собрались вчетвером и сделали <strong>«Ритм»</strong> — командный трекер привычек. Я отвечал за весь фронтенд: вёрстку, логику интерфейса, адаптив и сборку. Через шесть недель у проекта появился первый релиз и первые живые пользователи.</p>
+          <div class="quote-line reveal">«Опыт измеряется не годами, а количеством доведённых до конца задач. У меня пока одна — зато настоящая.»</div>
+          <p class="reveal">Я не буду писать, что «знаю всё». Я знаю, где заканчиваются мои знания, и умею быстро закрывать пробелы: читаю документацию, разбираю чужой код, задаю вопросы и не боюсь просить ревью. Мне нужна команда, где можно расти, и задачи, которые доходят до пользователя.</p>
+          <div class="mini-grid">
+            <div class="mini reveal">
+              <h4><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/></svg>Что я делаю хорошо</h4>
+              <p>Аккуратная адаптивная вёрстка, понятный интерфейс, честные состояния кнопок и форм, работа с DOM и локальным состоянием.</p>
+            </div>
+            <div class="mini reveal">
+              <h4><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18"/><path d="M3 12h18"/></svg>Что качаю сейчас</h4>
+              <p>React и компонентный подход, TypeScript, сборка через Vite, культура коммитов и код-ревью в команде.</p>
+            </div>
+            <div class="mini reveal">
+              <h4><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Как я работаю</h4>
+              <p>Каждый день маленький обязательный шаг. Задача разбита так, что её можно закончить за вечер — и она заканчивается.</p>
+            </div>
+            <div class="mini reveal">
+              <h4><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8"/></svg>Чем могу быть полезен</h4>
+              <p>Сверстать лендинг, оживить интерфейс, поправить адаптив, собрать простую страницу на JS и довести её до деплоя.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="skills-top">
+        <div class="sec-head reveal">
+          <span class="eyebrow">02 — Навыки</span>
+          <h2 class="h2">Честные уровни, без магии</h2>
+          <p class="lead">Шкала — моя самооценка после трёх месяцев практики. Переключите на часы, чтобы увидеть, сколько времени реально вложено.</p>
+        </div>
+        <div class="toggle reveal" role="group" aria-label="Режим отображения навыков">
+          <button class="on" data-mode="level">Уровень</button>
+          <button data-mode="hours">Часы практики</button>
+        </div>
+      </div>
+      <div class="skill-cols">
+        <div class="skill-col reveal" style="--sc:var(--accent)">
+          <h3><span></span>Вёрстка</h3>
+          <div class="skill" data-level="78" data-hours="120" data-max="160"><div class="skill-top"><span>HTML5 · семантика</span><b>78%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="72" data-hours="105" data-max="160"><div class="skill-top"><span>CSS · Flexbox / Grid</span><b>72%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="68" data-hours="80" data-max="160"><div class="skill-top"><span>Адаптив и мобильные</span><b>68%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="55" data-hours="42" data-max="160"><div class="skill-top"><span>Анимации и переходы</span><b>55%</b></div><div class="meter"><i></i></div></div>
+        </div>
+        <div class="skill-col reveal" style="--sc:var(--acid)">
+          <h3><span></span>Логика</h3>
+          <div class="skill" data-level="54" data-hours="96" data-max="160"><div class="skill-top"><span>JavaScript ES6</span><b>54%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="62" data-hours="88" data-max="160"><div class="skill-top"><span>DOM и события</span><b>62%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="42" data-hours="36" data-max="160"><div class="skill-top"><span>fetch · работа с API</span><b>42%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="48" data-hours="40" data-max="160"><div class="skill-top"><span>localStorage · состояние</span><b>48%</b></div><div class="meter"><i></i></div></div>
+        </div>
+        <div class="skill-col reveal" style="--sc:var(--magenta)">
+          <h3><span></span>Инструменты</h3>
+          <div class="skill" data-level="58" data-hours="64" data-max="160"><div class="skill-top"><span>Git · ветки и PR</span><b>58%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="64" data-hours="70" data-max="160"><div class="skill-top"><span>DevTools · отладка</span><b>64%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="46" data-hours="34" data-max="160"><div class="skill-top"><span>Figma · чтение макетов</span><b>46%</b></div><div class="meter"><i></i></div></div>
+          <div class="skill" data-level="38" data-hours="26" data-max="160"><div class="skill-top"><span>Деплой · GitHub Pages</span><b>38%</b></div><div class="meter"><i></i></div></div>
+        </div>
+      </div>
+      <div class="learning reveal">
+        <span class="learn-chip"><b>учу</b>React · компоненты и хуки</span>
+        <span class="learn-chip"><b>учу</b>TypeScript · типы</span>
+        <span class="learn-chip"><b>учу</b>Vite · сборка</span>
+        <span class="learn-chip next"><b>дальше</b>Тесты на Vitest</span>
+        <span class="learn-chip next"><b>дальше</b>Доступность и a11y</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">03 — Проект</span>
+        <h2 class="h2">Один. Зато законченный.</h2>
+        <p class="lead">«Ритм» — командный трекер привычек. Слева настоящее демо: клетки кликабельны, серии и прогресс считаются вживую, данные сохраняются в браузере.</p>
+      </div>
+      <div class="project">
+        <div class="reveal">
+          <div class="browser">
+            <div class="b-bar">
+              <span class="b-dot" style="background:#ff5f57"></span>
+              <span class="b-dot" style="background:#febc2e"></span>
+              <span class="b-dot" style="background:#28c840"></span>
+              <span class="b-url">ritm.team / доска команды / неделя</span>
+              <span class="b-live"><i class="pulse"></i>LIVE</span>
+            </div>
+            <div class="b-body">
+              <div class="demo-head">
+                <div class="ring-wrap">
+                  <svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true">
+                    <defs><linearGradient id="demoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--acid)"/></linearGradient></defs>
+                    <circle class="ring-bg" cx="41" cy="41" r="34" fill="none" stroke-width="7"/>
+                    <circle class="ring-fg" id="demoRing" cx="41" cy="41" r="34" fill="none" stroke-width="7" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+                  </svg>
+                  <div class="ring-val" id="demoPct">0%</div>
+                </div>
+                <div>
+                  <h4>Ритм недели</h4>
+                  <p id="demoSub">0 отметок из 21</p>
+                </div>
+                <span class="streak-badge" id="demoStreak">серия 0</span>
+              </div>
+              <div class="demo-scroll"><div class="dgrid" id="demoGrid"></div></div>
+              <div class="demo-actions">
+                <button class="btn btn-accent btn-sm" id="demoToday">Отметить сегодня</button>
+                <button class="btn btn-ghost btn-sm" id="demoRandom">Данные команды</button>
+                <button class="btn btn-ghost btn-sm" id="demoReset">Сбросить</button>
+              </div>
+              <p class="demo-note">Это тот же код, что в релизе: клик по клетке меняет состояние, серия пересчитывается, всё пишется в localStorage.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-info">
+          <div class="p-title reveal">
+            <span class="p-badge">Релиз · единственный завершённый проект</span>
+            <h3>РИТМ — трекер привычек для команды</h3>
+            <p class="lead">Небольшое веб-приложение: каждый отмечает свои ежедневные ритуалы, команда видит общий ритм недели. Без регистрации, без бэкенда на старте — всё работает в браузере.</p>
+          </div>
+          <div class="tabs reveal" role="tablist" aria-label="Разбор проекта">
+            <button class="on" data-tab="task" role="tab" aria-selected="true">Задача</button>
+            <button data-tab="role" role="tab" aria-selected="false">Моя роль</button>
+            <button data-tab="stack" role="tab" aria-selected="false">Стек</button>
+            <button data-tab="result" role="tab" aria-selected="false">Итог</button>
+          </div>
+          <div class="tab-panel reveal" id="tabPanel" role="tabpanel"></div>
+          <div class="p-metrics reveal">
+            <div class="p-metric"><b>6</b><span>НЕДЕЛЬ</span></div>
+            <div class="p-metric"><b>4</b><span>ЧЕЛОВЕКА</span></div>
+            <div class="p-metric"><b>12</b><span>ЭКРАНОВ</span></div>
+            <div class="p-metric"><b>1</b><span>РЕЛИЗ</span></div>
+          </div>
+          <div class="p-actions reveal">
+            <button class="btn btn-primary" id="codeBtn">Показать фрагмент кода</button>
+            <a class="btn btn-ghost" href="#team">Кто делал</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">04 — Команда</span>
+        <h2 class="h2">Четверо, которые довели до конца</h2>
+        <p class="lead">Мы собрались на втором месяце обучения. Роли распределили сразу, встречались каждый вечер на 15 минут и вели задачи в общей доске.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member reveal" style="--mc:var(--accent);--mg:linear-gradient(140deg,var(--aqua),var(--accent) 50%,var(--accent-2))">
+          <span class="m-me">ЭТО Я</span>
+          <div class="m-ava">НК</div>
+          <h3>Никита Козлов</h3>
+          <div class="m-role">Frontend · вёрстка и логика</div>
+          <p>Весь интерфейс: сетка недели, состояние, адаптив, анимации и сборка. 100% фронтенд-кода проекта.</p>
+          <div class="m-tags"><i>HTML</i><i>CSS</i><i>JS</i></div>
+        </article>
+        <article class="member reveal" style="--mc:var(--magenta);--mg:linear-gradient(140deg,#ffd0e8,var(--magenta))">
+          <div class="m-ava">КД</div>
+          <h3>Кадацкий Данил</h3>
+          <div class="m-role">UI/UX · дизайн</div>
+          <p>Макеты в Figma, палитра, состояния компонентов и тексты интерфейса. Научил меня читать макет, а не фантазировать.</p>
+          <div class="m-tags"><i>Figma</i><i>Прототип</i></div>
+        </article>
+        <article class="member reveal" style="--mc:var(--acid);--mg:linear-gradient(140deg,#e8ffc0,var(--acid))">
+          <div class="m-ava">ИЕ</div>
+          <h3>Истомин Ефрем</h3>
+          <div class="m-role">Данные · бэкенд</div>
+          <p>Схема хранения, экспорт CSV и подготовка простого API на второй релиз. Приучил к нормальным именам переменных.</p>
+          <div class="m-tags"><i>JSON</i><i>API</i></div>
+        </article>
+        <article class="member reveal" style="--mc:var(--amber);--mg:linear-gradient(140deg,#ffe6b8,var(--amber))">
+          <div class="m-ava">ОА</div>
+          <h3>Онищенко Артём</h3>
+          <div class="m-role">QA · контент</div>
+          <p>Чек-листы, тесты на телефонах, 37 найденных багов и половина текстов. Именно он не давал выпустить сырое.</p>
+          <div class="m-tags"><i>Тесты</i><i>Багрепорты</i></div>
+        </article>
+      </div>
+      <div class="team-note reveal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <span>Команда учебная, но процесс настоящий: ветки под каждую задачу, ревью перед слиянием, общий чат и доска. Я научился объяснять свои решения и принимать правки без обид — это оказалось сложнее, чем JavaScript.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="path-grid">
+        <div class="path-sticky reveal">
+          <span class="eyebrow">05 — Путь</span>
+          <h2 class="h2">Три месяца по неделям</h2>
+          <p class="lead">Без курсов «за 3 дня до сеньора». Обычная ежедневная работа: маленькая задача, коммит, разбор ошибок, повтор.</p>
+          <div class="stack-row">
+            <b>~340 часов практики</b><b>1 релиз</b><b>4 человека</b>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="tstep reveal">
+            <div class="t-month">Месяц 1 · недели 1–4</div>
+            <h3>Основы и первая кривая страница</h3>
+            <p>HTML и CSS, семантика, блочная модель, Flexbox. Сверстал четыре учебных лендинга и переписал первый, пока он не перестал ломаться на телефоне.</p>
+            <div class="t-list"><i>HTML5</i><i>CSS Grid</i><i>Flexbox</i><i>Адаптив</i></div>
+          </div>
+          <div class="tstep reveal">
+            <div class="t-month">Месяц 2 · недели 5–8</div>
+            <h3>JavaScript и команда из четырёх</h3>
+            <p>События, DOM, массивы и объекты, fetch, localStorage. Собрались вчетвером, выбрали идею «Ритма», распределили роли и завели репозиторий с ветками и ревью.</p>
+            <div class="t-list"><i>JavaScript</i><i>Git</i><i>Figma</i><i>Командный процесс</i></div>
+          </div>
+          <div class="tstep reveal">
+            <div class="t-month">Месяц 3 · недели 9–12</div>
+            <h3>Сборка, баги и релиз</h3>
+            <p>Свёл экраны в одно приложение, починил 37 багов из чек-листа Артёма, переписал сетку недели под мобильные, выложил на GitHub Pages. Первый релиз и первые пользователи за пределами учебного чата.</p>
+            <div class="t-list"><i>Релиз</i><i>Багфиксы</i><i>Деплой</i><i>Обратная связь</i></div>
+          </div>
+          <div class="tstep next reveal">
+            <div class="t-month">Дальше · месяцы 4–6</div>
+            <h3>React, TypeScript и первая работа</h3>
+            <p>Переписать «Ритм» на React, добавить тесты и второй проект в портфолио. Параллельно ищу стажировку или junior-позицию, где есть ревью и живые задачи.</p>
+            <div class="t-list"><i>React</i><i>TypeScript</i><i>Vitest</i><i>Стажировка</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-col"><h4>Разделы</h4>
+        <a href="#about">Обо мне</a><a href="#skills">Навыки</a><a href="#project">Проект</a><a href="#team">Команда</a><a href="#path">Путь</a>
+      </div>
+      <div class="f-col"><h4>Связь</h4>
+        <a href="mailto:nikita.kozlov.dev@gmail.com">Почта</a>
+        <a href="https://t.me/nikita_kozlov_dev" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://github.com/nikita-kozlov-dev" target="_blank" rel="noopener">GitHub</a>
+        <button id="cvBtn3">Скачать резюме</button>
+        <button id="shotBtn2">Скачать кадр фона</button>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> Никита Козлов</span>
+      <button class="btn btn-ghost btn-sm" id="topBtn">Наверх ↑</button>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" role="region" aria-label="Управление живым фоном">
+  <button class="dock-toggle" id="dockToggle" aria-label="Развернуть настройки фона" title="Настройки фона">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="dock-title"><i class="pulse"></i>Живой фон</div>
+  <div class="dock-scroll">
+    <div class="d-group"><label>Палитра</label><div class="swatches" id="swatches"></div></div>
+    <div class="d-group"><label>Скорость <b id="vSpeed">1.0×</b></label><input type="range" id="rSpeed" min="0" max="250" value="100" aria-label="Скорость фона"></div>
+    <div class="d-group"><label>Свечение <b id="vGlow">100%</b></label><input type="range" id="rGlow" min="20" max="160" value="100" aria-label="Свечение"></div>
+    <div class="d-group"><label>Размытие <b id="vBlur">26</b></label><input type="range" id="rBlur" min="0" max="70" value="26" aria-label="Размытие"></div>
+    <div class="d-group"><label>Частицы <b id="vParts">70</b></label><input type="range" id="rParts" min="0" max="160" value="70" aria-label="Количество частиц"></div>
+    <label class="switch"><input type="checkbox" id="tMotion" checked><i></i>Движение</label>
+    <label class="switch"><input type="checkbox" id="tGrain" checked><i></i>Зерно</label>
+    <label class="switch"><input type="checkbox" id="tLink" checked><i></i>Связи</label>
+  </div>
+  <div class="d-actions">
+    <button class="icon-btn" id="btnRandom" title="Случайный фон" aria-label="Случайный фон"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg></button>
+    <button class="icon-btn" id="btnReset" title="Сбросить фон" aria-label="Сбросить фон"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <button class="icon-btn" id="btnShot" title="Скачать кадр фона" aria-label="Скачать кадр фона"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></button>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Наверх"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modalCard">
+    <button class="m-close" data-close aria-label="Закрыть"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
